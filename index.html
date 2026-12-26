@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Synthwave Beat Pad - Retro-futuristic drum machine with neon aesthetics and Web Audio API">
+    <meta name="keywords" content="beat pad, drum machine, synthwave, music, audio, neon, retro">
+    <meta name="author" content="xqlvr">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Synthwave Beat Pad - Retro Drum Machine">
+    <meta property="og:description" content="Create beats with neon-powered synthwave drum pads">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://raw.githubusercontent.com/xqlvr/synthwave-beat-pad/main/preview.png">
+
+    <title>Synthwave Beat Pad - Retro Drum Machine</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="branding">
+                <i data-lucide="radio"></i>
+                <h1>SYNTHWAVE BEAT PAD</h1>
+            </div>
+
+            <div class="controls">
+                <button id="themeToggle" class="ctrl-btn" aria-label="Toggle theme">
+                    <i data-lucide="sun"></i>
+                </button>
+                <button id="audioToggle" class="ctrl-btn" aria-label="Toggle sound">
+                    <i data-lucide="volume-2"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Pad Grid -->
+        <main class="pad-grid">
+            <div class="pad-section">
+                <h2 class="section-title">DRUMS</h2>
+                <div class="pad-row">
+                    <button class="pad pad-kick" data-sound="kick" data-key="q">
+                        <span class="pad-label">KICK</span>
+                        <span class="pad-key">Q</span>
+                    </button>
+                    <button class="pad pad-snare" data-sound="snare" data-key="w">
+                        <span class="pad-label">SNARE</span>
+                        <span class="pad-key">W</span>
+                    </button>
+                    <button class="pad pad-hihat" data-sound="hihat" data-key="e">
+                        <span class="pad-label">HI-HAT</span>
+                        <span class="pad-key">E</span>
+                    </button>
+                    <button class="pad pad-clap" data-sound="clap" data-key="r">
+                        <span class="pad-label">CLAP</span>
+                        <span class="pad-key">R</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pad-section">
+                <h2 class="section-title">SYNTHS</h2>
+                <div class="pad-row">
+                    <button class="pad pad-synth1" data-sound="synth1" data-key="a">
+                        <span class="pad-label">BASS</span>
+                        <span class="pad-key">A</span>
+                    </button>
+                    <button class="pad pad-synth2" data-sound="synth2" data-key="s">
+                        <span class="pad-label">LEAD</span>
+                        <span class="pad-key">S</span>
+                    </button>
+                    <button class="pad pad-synth3" data-sound="synth3" data-key="d">
+                        <span class="pad-label">CHORD</span>
+                        <span class="pad-key">D</span>
+                    </button>
+                    <button class="pad pad-synth4" data-sound="synth4" data-key="f">
+                        <span class="pad-label">ARP</span>
+                        <span class="pad-key">F</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pad-section">
+                <h2 class="section-title">FX</h2>
+                <div class="pad-row">
+                    <button class="pad pad-fx1" data-sound="fx1" data-key="z">
+                        <span class="pad-label">RISER</span>
+                        <span class="pad-key">Z</span>
+                    </button>
+                    <button class="pad pad-fx2" data-sound="fx2" data-key="x">
+                        <span class="pad-label">SWEEP</span>
+                        <span class="pad-key">X</span>
+                    </button>
+                    <button class="pad pad-fx3" data-sound="fx3" data-key="c">
+                        <span class="pad-label">NOISE</span>
+                        <span class="pad-key">C</span>
+                    </button>
+                    <button class="pad pad-fx4" data-sound="fx4" data-key="v">
+                        <span class="pad-label">ZAPPER</span>
+                        <span class="pad-key">V</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Control Panel -->
+        <aside class="control-panel">
+
+            <!-- Transport Controls -->
+            <div class="panel-section">
+                <h3>TRANSPORT</h3>
+                <div class="transport-controls">
+                    <button id="playBtn" class="transport-btn">
+                        <i data-lucide="play"></i>
+                        <span>PLAY</span>
+                    </button>
+                    <button id="stopBtn" class="transport-btn">
+                        <i data-lucide="stop-circle"></i>
+                        <span>STOP</span>
+                    </button>
+                    <button id="recordBtn" class="transport-btn">
+                        <i data-lucide="circle"></i>
+                        <span>REC</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- BPM Control -->
+            <div class="panel-section">
+                <h3>TEMPO</h3>
+                <div class="bpm-control">
+                    <button id="bpmDown" class="bpm-btn">
+                        <i data-lucide="minus"></i>
+                    </button>
+                    <div class="bpm-display">
+                        <span id="bpmValue">120</span>
+                        <span class="bpm-label">BPM</span>
+                    </div>
+                    <button id="bpmUp" class="bpm-btn">
+                        <i data-lucide="plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Volume Control -->
+            <div class="panel-section">
+                <h3>MASTER VOLUME</h3>
+                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="80">
+                <div class="volume-value">
+                    <span id="volumeValue">80</span>%
+                </div>
+            </div>
+
+            <!-- Pattern Selector -->
+            <div class="panel-section">
+                <h3>PATTERNS</h3>
+                <div class="pattern-buttons">
+                    <button class="pattern-btn active" data-pattern="1">1</button>
+                    <button class="pattern-btn" data-pattern="2">2</button>
+                    <button class="pattern-btn" data-pattern="3">3</button>
+                    <button class="pattern-btn" data-pattern="4">4</button>
+                </div>
+            </div>
+
+            <!-- Demo & Actions -->
+            <div class="panel-section">
+                <h3>QUICK ACTIONS</h3>
+                <button id="demoBeatBtn" class="action-btn">
+                    <i data-lucide="music"></i>
+                    DEMO BEAT
+                </button>
+                <button id="clearBtn" class="action-btn">
+                    <i data-lucide="eraser"></i>
+                    CLEAR
+                </button>
+                <button id="exportBtn" class="action-btn">
+                    <i data-lucide="download"></i>
+                    EXPORT
+                </button>
+                <button id="resetBtn" class="action-btn danger">
+                    <i data-lucide="refresh-ccw"></i>
+                    RESET
+                </button>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Visualizer -->
+    <div class="visualizer">
+        <canvas id="visualizerCanvas"></canvas>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle"></i>
+        <span id="toastMessage">Success</span>
+    </div>
+
+    <script defer src="app.js"></script>
+</body>
+</html>
